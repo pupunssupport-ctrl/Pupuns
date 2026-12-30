@@ -92,3 +92,36 @@ h2{font-size:clamp(3.1rem,6vw,5.2rem);margin-bottom:0}
  .site-footer{padding:30px 22px;align-items:flex-start;flex-direction:column;gap:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
+
+/* PUPUNS storefront refinements */
+.brand-name{letter-spacing:-.075em;font-size:1.55rem}
+.necklace-banner{width:min(1220px,calc(100% - 36px));min-height:475px;margin:10px auto 0;border-radius:25px;overflow:hidden;background:var(--aqua);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.banner-copy{padding:70px clamp(28px,6vw,82px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.banner-overline{font-size:.66rem;font-weight:800;letter-spacing:.16em;color:#3b6264;margin-bottom:22px}
+.banner-copy h1{font-size:clamp(3.4rem,6vw,6rem);margin:0 0 30px}
+.banner-copy h1 em{font-style:normal;color:var(--blue)}
+.banner-link{font-weight:800;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.banner-link span{margin-left:12px}
+.banner-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px;background:rgba(255,255,255,.2)}
+.banner-photos img{width:100%;height:100%;min-height:440px;object-fit:cover;border-radius:14px;background:#e6fafa}
+.product-image-wrap{display:block}
+.product-info h4 a:hover{color:var(--blue)}
+.product-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.add-button{padding:12px 15px}
+.order-now{display:none;border:1px solid var(--blue);background:var(--blue);color:white;padding:12px 15px;border-radius:999px;font-size:.8rem;font-weight:800;cursor:pointer}
+.product-card.in-cart .order-now{display:inline-flex}
+.floating-basket{position:fixed;z-index:30;right:25px;bottom:24px;display:flex;align-items:center;gap:9px;border:0;border-radius:999px;background:var(--blue);color:white;padding:13px 18px;box-shadow:0 10px 30px rgba(16,20,237,.25);font-weight:800;cursor:pointer}
+.basket-icon{font-size:1.25rem}.floating-basket b{background:white;color:var(--blue);min-width:23px;height:23px;display:grid;place-items:center;border-radius:50%;font-size:.72rem}
+.basket-drawer{position:fixed;z-index:41;right:0;top:0;height:100dvh;width:min(420px,100%);background:white;padding:25px;box-shadow:-15px 0 50px rgba(0,0,0,.14);transform:translateX(110%);transition:transform .25s ease;display:flex;flex-direction:column}
+.basket-drawer.open{transform:translateX(0)}
+.basket-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+.basket-head h2{font-size:2rem}.basket-head button{border:0;background:var(--aqua-soft);width:38px;height:38px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.basket-drawer .cart-items{overflow:auto;flex:1;border:0}
+.basket-drawer .cart-item{gap:10px}
+.basket-foot{border-top:1px solid var(--line);padding-top:18px}
+.basket-foot>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;color:var(--muted)}
+.basket-foot strong{font-size:1.4rem;color:var(--ink)}
+.basket-foot .whatsapp-button{width:100%}
+.drawer-scrim{position:fixed;z-index:40;inset:0;background:rgba(8,20,22,.38);opacity:0;visibility:hidden;transition:opacity .25s}
+.drawer-scrim.show{opacity:1;visibility:visible}
+@media(max-width:760px){.necklace-banner{grid-template-columns:1fr;min-height:0}.banner-copy{padding:50px 27px 38px}.banner-copy h1{font-size:clamp(3.2rem,13vw,5rem)}.banner-photos{height:230px}.banner-photos img{min-height:0}.floating-basket{right:15px;bottom:15px}.product-actions{gap:6px}.add-button,.order-now{padding:11px 12px;font-size:.76rem}}
