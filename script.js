@@ -6,6 +6,17 @@ const $=s=>document.querySelector(s);
 const money=n=>"₹"+n.toLocaleString("en-IN");
 const totalQty=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 function saveCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart()}
+function animateIntoBasket(card){
+ const source=card?.querySelector(".product-image"),target=$("#basket-toggle");
+ if(!source||!target)return;
+ const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
+ const flyer=document.createElement("img");flyer.className="basket-fly-item";flyer.src=source.currentSrc||source.src;flyer.alt="";
+ flyer.style.left=a.left+a.width*.5-29+"px";flyer.style.top=a.top+a.height*.5-29+"px";
+ document.body.append(flyer);
+ requestAnimationFrame(()=>{flyer.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-(a.top+a.height/2)}px) scale(.18) rotate(18deg)`;flyer.style.opacity="0"});
+ target.classList.remove("bump");void target.offsetWidth;target.classList.add("bump");
+ setTimeout(()=>flyer.remove(),720);
+}
 function renderCart(){
  const count=totalQty();["#cart-count","#basket-count"].forEach(s=>{if($(s))$(s).textContent=count});
  const items=$("#cart-items"),total=$("#cart-total"),order=$("#whatsapp-order");
@@ -34,7 +45,7 @@ function openWhatsApp(ids){
 document.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{
  const id=button.dataset.add,input=button.closest(".product-card").querySelector(".quantity");
  const qty=Math.max(1,Math.min(20,Number.parseInt(input.value,10)||1));input.value=qty;
- cart[id]=(cart[id]||0)+qty;button.closest(".product-card").classList.add("in-cart");saveCart();
+ cart[id]=(cart[id]||0)+qty;button.closest(".product-card").classList.add("in-cart");animateIntoBasket(button.closest(".product-card"));saveCart();
  button.textContent="Added ✓";setTimeout(()=>button.textContent="Add to cart",1100);
 }));
 document.querySelectorAll("[data-order]").forEach(button=>button.addEventListener("click",()=>{
