@@ -57,3 +57,14 @@ document.querySelectorAll(".product-detail-order").forEach(button=>button.addEve
  cart[id]=qty;saveCart();openWhatsApp([id]);
 }));
 renderCart();
+/* Product image zoom lightbox — used on individual product pages */
+const lightbox=$("#image-lightbox"),lightboxImage=$("#lightbox-image");
+function closeLightbox(){if(!lightbox)return;lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");if(lightboxImage)lightboxImage.removeAttribute("src");document.body.style.overflow=""}
+document.querySelectorAll(".detail-photo img").forEach(img=>img.addEventListener("click",()=>{
+ if(!lightbox||!lightboxImage)return;
+ lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;
+ lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+}));
+$("#lightbox-close")?.addEventListener("click",closeLightbox);
+lightbox?.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLightbox()});
