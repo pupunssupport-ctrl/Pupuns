@@ -1,86 +1,59 @@
-const year = document.querySelector("#year");
-if (year) year.textContent = new Date().getFullYear();
-
-const products = {
-  fish: { name: "Little Ocean Fish Necklace", price: 455 },
-  flower: { name: "Bloom & Blossom Necklace", price: 315 }
-};
-const cart = new Map();
-const cartCount = document.querySelector("#cart-count");
-const cartItems = document.querySelector("#cart-items");
-const cartSummary = document.querySelector("#cart-summary");
-const cartTotal = document.querySelector("#cart-total");
-const orderButton = document.querySelector("#whatsapp-order");
-
-function renderCart() {
-  const entries = [...cart.entries()];
-  const count = entries.reduce((sum, [, qty]) => sum + qty, 0);
-  const total = entries.reduce((sum, [id, qty]) => sum + products[id].price * qty, 0);
-  cartCount.textContent = count;
-  cartSummary.textContent = count ? `${count} item${count === 1 ? "" : "s"} in your cart` : "Your cart is empty.";
-  cartTotal.textContent = `₹${total.toLocaleString("en-IN")}`;
-  orderButton.disabled = count === 0;
-
-  if (!entries.length) {
-    cartItems.innerHTML = '<p class="empty-cart">Add a handcrafted favourite and it will appear here.</p>';
-    return;
-  }
-
-  cartItems.replaceChildren();
-  entries.forEach(([id, qty]) => {
-    const product = products[id];
-    const row = document.createElement("div");
-    row.className = "cart-item";
-    const details = document.createElement("div");
-    const title = document.createElement("strong");
-    title.textContent = product.name;
-    const meta = document.createElement("small");
-    meta.textContent = `Quantity: ${qty} · ₹${(product.price * qty).toLocaleString("en-IN")}`;
-    details.append(title, meta);
-    const remove = document.createElement("button");
-    remove.className = "remove-item";
-    remove.type = "button";
-    remove.textContent = "Remove";
-    remove.setAttribute("aria-label", `Remove ${product.name} from cart`);
-    remove.addEventListener("click", () => {
-      cart.delete(id);
-      renderCart();
-    });
-    row.append(details, remove);
-    cartItems.append(row);
-  });
+const PRODUCTS={fish:{name:"Little Ocean Fish Necklace",price:455,original:650},flower:{name:"Bloom & Blossom Necklace",price:315,original:450}};
+const CART_KEY="pupuns-cart-v1";
+let cart={};
+try{cart=JSON.parse(localStorage.getItem(CART_KEY)||"{}")||{}}catch{cart={}}
+const $=s=>document.querySelector(s);
+const money=n=>"₹"+n.toLocaleString("en-IN");
+const totalQty=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function saveCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart()}
+function renderCart(){
+ const count=totalQty();["#cart-count","#basket-count"].forEach(s=>{if($(s))$(s).textContent=count});
+ const items=$("#cart-items"),total=$("#cart-total"),order=$("#whatsapp-order");
+ if(!items)return;
+ const entries=Object.entries(cart).filter(([id,q])=>PRODUCTS[id]&&q>0);
+ const sum=entries.reduce((a,[id,q])=>a+PRODUCTS[id].price*q,0);
+ if(total)total.textContent=money(sum);if(order)order.disabled=!entries.length;
+ if(!entries.length){items.innerHTML='<p class="empty-cart">Your basket is waiting for a little treasure.</p>';return}
+ items.replaceChildren();
+ entries.forEach(([id,q])=>{
+  const p=PRODUCTS[id],row=document.createElement("div");row.className="cart-item";
+  const info=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("small");
+  name.textContent=p.name;meta.textContent=`Qty ${q} · ${money(p.price*q)}`;info.append(name,meta);
+  const remove=document.createElement("button");remove.className="remove-item";remove.type="button";remove.textContent="Remove";remove.addEventListener("click",()=>{delete cart[id];saveCart()});
+  row.append(info,remove);items.append(row);
+ });
 }
-
-document.querySelectorAll("[data-add]").forEach(button => {
-  button.addEventListener("click", () => {
-    const id = button.dataset.add;
-    const quantityInput = button.closest(".product-card").querySelector(".quantity");
-    const quantity = Math.max(1, Math.min(20, Number.parseInt(quantityInput.value, 10) || 1));
-    quantityInput.value = quantity;
-    cart.set(id, (cart.get(id) || 0) + quantity);
-    renderCart();
-    const original = "Add to cart";
-    button.innerHTML = "Added <span>✓</span>";
-    window.setTimeout(() => { button.innerHTML = original + " <span>＋</span>"; }, 1300);
-  });
-});
-
-orderButton.addEventListener("click", () => {
-  const entries = [...cart.entries()];
-  if (!entries.length) return;
-  const lines = entries.map(([id, qty]) => `• ${products[id].name} — Quantity: ${qty} — ₹${(products[id].price * qty).toLocaleString("en-IN")}`);
-  const total = entries.reduce((sum, [id, qty]) => sum + products[id].price * qty, 0);
-  const message = [
-    "Hello Pupuns! I'd like to place an order:",
-    "",
-    ...lines,
-    "",
-    `Total: ₹${total.toLocaleString("en-IN")}`,
-    "",
-    "Please confirm availability and delivery details. Thank you!"
-  ].join("\n");
-  const whatsappUrl = "https://wa.me/916290213974?text=" + encodeURIComponent(message);
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-});
-
+function openWhatsApp(ids){
+ const entries=ids.map(id=>[id,cart[id]||1]).filter(([id,q])=>PRODUCTS[id]&&q>0);
+ if(!entries.length)return;
+ const sum=entries.reduce((a,[id,q])=>a+PRODUCTS[id].price*q,0);
+ const lines=entries.map(([id,q])=>`• ${PRODUCTS[id].name} — Quantity: ${q} — ${money(PRODUCTS[id].price*q)}`);
+ const msg=["Hello PUPUNS! I'd like to place an order:","",...lines,"",`Total: ${money(sum)}`,"Please confirm availability and delivery details. Thank you!"].join("\n");
+ window.open("https://wa.me/916290213974?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+}
+document.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{
+ const id=button.dataset.add,input=button.closest(".product-card").querySelector(".quantity");
+ const qty=Math.max(1,Math.min(20,Number.parseInt(input.value,10)||1));input.value=qty;
+ cart[id]=(cart[id]||0)+qty;button.closest(".product-card").classList.add("in-cart");saveCart();
+ button.textContent="Added ✓";setTimeout(()=>button.textContent="Add to cart",1100);
+}));
+document.querySelectorAll("[data-order]").forEach(button=>button.addEventListener("click",()=>{
+ const id=button.dataset.order,card=button.closest(".product-card"),input=card.querySelector(".quantity");
+ const qty=Math.max(1,Math.min(20,Number.parseInt(input.value,10)||1));cart[id]=(cart[id]||0)+qty;saveCart();openWhatsApp([id]);
+}));
+const drawer=$("#basket-drawer"),scrim=$("#drawer-scrim");
+function setDrawer(open){if(!drawer)return;drawer.classList.toggle("open",open);scrim.classList.toggle("show",open);drawer.setAttribute("aria-hidden",String(!open))}
+$("#basket-toggle")?.addEventListener("click",()=>setDrawer(true));
+$("#basket-close")?.addEventListener("click",()=>setDrawer(false));
+scrim?.addEventListener("click",()=>setDrawer(false));
+$("#whatsapp-order")?.addEventListener("click",()=>openWhatsApp(Object.keys(cart)));
+$("#year")&&($("#year").textContent=new Date().getFullYear());
+document.querySelectorAll(".product-detail-add").forEach(button=>button.addEventListener("click",()=>{
+ const id=button.dataset.product,input=$("#detail-quantity"),qty=Math.max(1,Math.min(20,Number.parseInt(input?.value,10)||1));
+ cart[id]=(cart[id]||0)+qty;saveCart();button.textContent="Added to basket ✓";setDrawer(true);
+}));
+document.querySelectorAll(".product-detail-order").forEach(button=>button.addEventListener("click",()=>{
+ const id=button.dataset.product,input=$("#detail-quantity"),qty=Math.max(1,Math.min(20,Number.parseInt(input?.value,10)||1));
+ cart[id]=qty;saveCart();openWhatsApp([id]);
+}));
 renderCart();
