@@ -163,3 +163,6 @@ h2{font-size:clamp(3.1rem,6vw,5.2rem);margin-bottom:0}
 @keyframes bag-bounce{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-13px) rotate(-5deg)}55%{transform:translateY(2px) rotate(4deg)}80%{transform:translateY(-4px) rotate(-2deg)}}
 .basket-fly-item{position:fixed;z-index:1000;width:58px;height:58px;border-radius:14px;object-fit:contain;padding:5px;background:white;border:2px solid #a9f3f4;box-shadow:0 8px 24px #1014ed33;pointer-events:none;transition:transform .68s cubic-bezier(.2,.8,.2,1),opacity .68s ease}
 @media(max-width:760px){.floating-basket{min-width:137px;min-height:56px;right:15px;bottom:15px}.basket-icon{width:37px;height:35px}}
+
+/* Exact supplied PUPUNS rabbit emblem */
+.brand-logo{display:block;width:clamp(112px,15vw,178px);height:auto;max-height:64px;object-fit:contain;object-position:left center}
