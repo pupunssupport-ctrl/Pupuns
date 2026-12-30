@@ -129,3 +129,23 @@ h2{font-size:clamp(3.1rem,6vw,5.2rem);margin-bottom:0}
 .product-detail{width:min(1120px,calc(100% - 64px));margin:35px auto 100px}.back-link{display:inline-block;color:var(--muted);font-size:.86rem;font-weight:700;margin:0 0 25px}.back-link:hover{color:var(--blue)}
 .detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,7vw,90px);align-items:start}.detail-photo{position:relative;border-radius:22px;overflow:hidden;background:var(--aqua-soft);min-height:540px}.detail-photo img{width:100%;height:100%;min-height:540px;object-fit:cover;display:block}.detail-copy{padding:22px 0}.detail-copy h1{font-size:clamp(2.8rem,5vw,4.7rem);margin:0 0 22px}.detail-price{display:flex;align-items:center;gap:12px;margin:0 0 28px}.detail-price strong{font-size:1.8rem}.detail-price del{color:#879394}.detail-price span{background:#e6f8f2;color:#137d69;border-radius:99px;padding:5px 9px;font-size:.72rem;font-weight:800}.detail-lead{font:600 1.2rem 'Space Grotesk',sans-serif;margin-bottom:12px}.detail-description{color:var(--muted);line-height:1.8}.detail-points{padding-left:19px;color:#4d5d60;line-height:2;margin:20px 0 25px}.detail-qty{display:flex;align-items:center;gap:14px;font-size:.85rem;font-weight:700;margin-bottom:18px}.detail-qty input{width:70px;padding:11px;border:1px solid var(--line);border-radius:10px}.detail-actions{display:flex;gap:10px;flex-wrap:wrap}.detail-actions .whatsapp-button{background:#126b4d}.detail-footnote{color:var(--muted);font-size:.78rem;margin-top:20px}
 @media(max-width:760px){.product-detail{width:calc(100% - 36px);margin-top:20px}.detail-layout{grid-template-columns:1fr;gap:20px}.detail-photo,.detail-photo img{min-height:0;height:auto;aspect-ratio:1/1}.detail-copy{padding-top:5px}.detail-copy h1{font-size:3rem}.detail-actions>*{flex:1}}
+
+/* Refined PUPUNS rabbit-P mark */
+.brand{gap:10px;min-width:190px}
+.rabbit-p{width:48px;height:54px;display:inline-block;position:relative;flex:none;color:var(--blue)}
+.rabbit-p .logo-letter{position:absolute;left:1px;bottom:-10px;font-family:'Space Grotesk',sans-serif;font-size:4.35rem;font-style:italic;font-weight:700;line-height:1;letter-spacing:-.14em;color:var(--blue);transform:scaleX(.91)}
+.rabbit-p .logo-ear{position:absolute;display:block;z-index:0;background:var(--blue);width:12px;height:27px;border-radius:90% 90% 42% 42%;transform-origin:bottom center}
+.rabbit-p .logo-ear-left{left:12px;top:-4px;transform:rotate(-29deg)}
+.rabbit-p .logo-ear-right{left:28px;top:-9px;height:29px;transform:rotate(10deg)}
+.brand-name{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.09em;font-size:1.75rem;color:var(--ink)}
+/* Product cards use a consistent square, fully visible image frame */
+.product-image-wrap{height:auto!important;aspect-ratio:1/1;display:block;background:#f2ffff;padding:12px}
+.product-image{width:100%;height:100%;object-fit:contain!important;object-position:center;border-radius:12px}
+.product-actions .order-now{display:none!important}
+.detail-photo{min-height:0!important;aspect-ratio:1/1;cursor:zoom-in}
+.detail-photo img{width:100%;height:100%;min-height:0!important;object-fit:contain;background:#f3ffff;padding:16px}
+.image-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(5,10,13,.94);display:flex;align-items:center;justify-content:center;padding:65px 28px 28px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;cursor:zoom-out}
+.image-lightbox.open{opacity:1;visibility:visible}
+.image-lightbox img{display:block;width:auto;height:auto;max-width:min(1200px,94vw);max-height:calc(100vh - 100px);object-fit:contain;box-shadow:0 20px 80px rgba(0,0,0,.4);cursor:default}
+.lightbox-close{position:absolute;right:24px;top:18px;width:48px;height:48px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:2rem;line-height:1;cursor:pointer}
+@media(max-width:760px){.brand{min-width:0;gap:6px}.rabbit-p{transform:scale(.92);transform-origin:left center;width:43px}.brand-name{font-size:1.48rem}.product-image-wrap{padding:8px}.image-lightbox{padding:70px 12px 18px}.image-lightbox img{max-width:96vw;max-height:calc(100vh - 100px)}.lightbox-close{right:14px;top:12px}}
