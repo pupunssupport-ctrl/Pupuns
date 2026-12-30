@@ -149,3 +149,17 @@ h2{font-size:clamp(3.1rem,6vw,5.2rem);margin-bottom:0}
 .image-lightbox img{display:block;width:auto;height:auto;max-width:min(1200px,94vw);max-height:calc(100vh - 100px);object-fit:contain;box-shadow:0 20px 80px rgba(0,0,0,.4);cursor:default}
 .lightbox-close{position:absolute;right:24px;top:18px;width:48px;height:48px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:2rem;line-height:1;cursor:pointer}
 @media(max-width:760px){.brand{min-width:0;gap:6px}.rabbit-p{transform:scale(.92);transform-origin:left center;width:43px}.brand-name{font-size:1.48rem}.product-image-wrap{padding:8px}.image-lightbox{padding:70px 12px 18px}.image-lightbox img{max-width:96vw;max-height:calc(100vh - 100px)}.lightbox-close{right:14px;top:12px}}
+
+
+/* Animated PUPUNS mini shopping bag */
+.floating-basket{min-width:154px;min-height:62px;justify-content:center;gap:10px;padding:10px 17px 10px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px 20px 24px 24px;background:linear-gradient(145deg,#171cff,#0808bd);box-shadow:0 13px 32px rgba(16,20,237,.28),inset 0 1px 0 rgba(255,255,255,.35);overflow:visible;isolation:isolate}
+.floating-basket:before{content:"";position:absolute;z-index:-1;left:35px;top:-15px;width:48px;height:27px;border:5px solid #1014ed;border-bottom:0;border-radius:24px 24px 0 0;transform:perspective(40px) rotateX(-8deg)}
+.basket-icon{width:42px;height:39px;display:grid;place-items:center;position:relative;border-radius:9px 9px 13px 13px;background:linear-gradient(145deg,#a9f3f4,#6ddfe5);color:#1014ed;font-size:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.basket-icon:before{content:"";width:19px;height:13px;border:3px solid #1014ed;border-bottom:0;border-radius:13px 13px 0 0;position:absolute;top:-8px}
+.basket-icon:after{content:"✦";font-size:18px;font-weight:900}
+.basket-label{font-size:.84rem;letter-spacing:.01em}
+.floating-basket b{position:absolute;right:-7px;top:-9px;min-width:27px;height:27px;border:2px solid white;background:#ffdf67;color:#141414;font-size:.72rem;box-shadow:0 3px 9px #0002}
+.floating-basket.bump{animation:bag-bounce .48s cubic-bezier(.2,.8,.2,1)}
+@keyframes bag-bounce{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-13px) rotate(-5deg)}55%{transform:translateY(2px) rotate(4deg)}80%{transform:translateY(-4px) rotate(-2deg)}}
+.basket-fly-item{position:fixed;z-index:1000;width:58px;height:58px;border-radius:14px;object-fit:contain;padding:5px;background:white;border:2px solid #a9f3f4;box-shadow:0 8px 24px #1014ed33;pointer-events:none;transition:transform .68s cubic-bezier(.2,.8,.2,1),opacity .68s ease}
+@media(max-width:760px){.floating-basket{min-width:137px;min-height:56px;right:15px;bottom:15px}.basket-icon{width:37px;height:35px}}
