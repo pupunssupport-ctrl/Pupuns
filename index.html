@@ -4,43 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#a9f3f4">
-  <meta name="description" content="Pupuns">
-  <title>Pupuns</title>
+  <meta name="description" content="Pupuns — handcrafted jewellery and bright little things.">
+  <title>Pupuns — Handcrafted with love</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Pupuns home">
-      <img class="brand-logo" src="assets/pupuns-mark.svg" alt="">
-      <span class="brand-name">PU<span>P</span>UNS</span>
+      <span class="rabbit-p" aria-hidden="true"><i class="ear ear-one"></i><i class="ear ear-two"></i><i class="p-stem"></i><i class="p-bowl"></i><i class="p-counter"></i></span>
+      <span class="brand-name">UNUNS</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#about">About</a>
+      <a href="#jewellery">Jewellery</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="cart-link" href="#cart" aria-label="View shopping cart">Cart <span id="cart-count">0</span></a>
   </header>
 
   <main id="home">
     <section class="hero">
-      <div class="hero-content">
-        <h1>Ideas deserve<br><span>a bright beginning.</span></h1>
-        <a class="primary-button" href="#about">Explore <span aria-hidden="true">↗</span></a>
+      <div class="hero-copy">
+        <p class="hero-kicker">PUPUNS · HANDMADE WITH HEART</p>
+        <h1>Little details.<br><span>Lovely stories.</span></h1>
+        <p>Discover thoughtfully handcrafted pieces made to bring a little joy to your everyday.</p>
+        <a class="primary-button" href="#jewellery">Explore jewellery <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-shape" aria-hidden="true"><span>♡</span></div>
+    </section>
+
+    <section class="shop-section" id="jewellery">
+      <div class="section-heading">
+        <div><p class="section-kicker">THE LITTLE TREASURES</p><h2>Jewellery</h2></div>
+        <p>Hand-shaped, one-of-a-kind<br>pieces to make yours.</p>
+      </div>
+      <div class="category-heading"><span>01</span><h3>Necklaces</h3><i></i></div>
+      <div class="product-grid">
+        <article class="product-card" data-product="fish">
+          <div class="product-image-wrap">
+            <img class="product-image" src="https://lh3.googleusercontent.com/d/1hjWl1zlb9uJ27j0fv2i3Y53gGItufmQs=w1000" alt="Handcrafted clay fish pendant necklace" loading="lazy">
+            <span class="sale-tag">30% OFF</span>
+          </div>
+          <div class="product-info">
+            <p class="product-type">HANDCRAFTED CLAY · NECKLACE</p>
+            <h4>Little Ocean Fish Necklace</h4>
+            <p class="product-description">A playful fish-shaped clay pendant, lovingly hand-crafted for a splash of seaside charm in your everyday style.</p>
+            <div class="price-line"><strong>₹455</strong><del>₹650</del><span>Save 30%</span></div>
+            <div class="buy-row"><label class="quantity-label">Qty <input class="quantity" type="number" min="1" max="20" value="1" aria-label="Quantity of Little Ocean Fish Necklace"></label><button class="add-button" type="button" data-add="fish">Add to cart <span>＋</span></button></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product="flower">
+          <div class="product-image-wrap">
+            <img class="product-image" src="https://lh3.googleusercontent.com/d/1bMtRhZZOE_W6YljNYdH4YEFrNum2t-8p=w1000" alt="Handcrafted clay flower pendant necklace" loading="lazy">
+            <span class="sale-tag">30% OFF</span>
+          </div>
+          <div class="product-info">
+            <p class="product-type">HANDCRAFTED CLAY · NECKLACE</p>
+            <h4>Bloom &amp; Blossom Necklace</h4>
+            <p class="product-description">A sweet flower-shaped clay pendant, carefully made by hand to add a soft, cheerful touch to any outfit.</p>
+            <div class="price-line"><strong>₹315</strong><del>₹450</del><span>Save 30%</span></div>
+            <div class="buy-row"><label class="quantity-label">Qty <input class="quantity" type="number" min="1" max="20" value="1" aria-label="Quantity of Bloom and Blossom Necklace"></label><button class="add-button" type="button" data-add="flower">Add to cart <span>＋</span></button></div>
+          </div>
+        </article>
       </div>
     </section>
-    <section class="about" id="about">
-      <h2>Make it happen.</h2>
-      <p>A bright space for bold ideas.</p>
+
+    <section class="cart-section" id="cart">
+      <div class="cart-heading"><div><p class="section-kicker">YOUR PICKS</p><h2>Your cart</h2></div><span id="cart-summary">Your cart is empty.</span></div>
+      <div id="cart-items" class="cart-items" aria-live="polite"><p class="empty-cart">Add a handcrafted favourite and it will appear here.</p></div>
+      <div class="cart-checkout"><div><span>Cart total</span><strong id="cart-total">₹0</strong></div><button class="whatsapp-button" id="whatsapp-order" type="button" disabled>Order on WhatsApp <span>↗</span></button></div>
+      <p class="order-note">Your order opens in WhatsApp with the selected product names and quantities. We’ll confirm the order with you there.</p>
     </section>
   </main>
 
   <footer class="site-footer" id="contact">
-    <a class="footer-brand" href="#home">PUPUNS<span>.</span></a>
-    <a class="footer-contact" href="mailto:hello@pupuns.com">Contact <span aria-hidden="true">↗</span></a>
+    <a class="footer-brand" href="#home"><span class="footer-p">P</span>UNUNS</a>
+    <p>Handcrafted little things, made with love.</p>
+    <a class="footer-contact" href="https://wa.me/916290213974" target="_blank" rel="noopener">Chat with us on WhatsApp ↗</a>
     <span class="copyright">© <span id="year"></span> PUPUNS</span>
   </footer>
 </body>
